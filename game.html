@@ -1,0 +1,273 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="game.css"> 
+    <script src="game.js" defer></script>
+    <title>Bloxy Star Shooter</title>
+</head>
+<body> 
+    <div class="game-container">
+        <canvas id="gameCanvas" width="480" height="640"></canvas>
+        <div id="startScreen" class="start-screen">
+            <div class="robux-badge">SP <span id="spiresDisplay">0</span></div>
+            <h1 class="game-title">BLOXY STAR SHOOTER</h1>
+            <p class="game-subtitle">Dodge, shoot, and defeat bosses every 200 pts</p>
+            <div class="menu-buttons">
+                <button id="playBtn" class="play-btn">PLAY</button>
+                <button id="shopBtn" class="shop-btn">SHOP</button>
+                <button id="storeBtn" class="store-btn">STORE</button>
+                <div id="doubleSpiresScreen" class="revive-screen hidden">
+            <h2 class="boost-title">RUN COMPLETE!</h2>
+            <p class="revive-subtitle">You earned <span id="earnedSpiresText">0</span> SP this run!</p>
+            <div class="revive-buttons">
+                <button id="doubleSpiresBtn" class="revive-btn">GET 0 SP (₹120)</button>
+                <button id="claimSpiresBtn" class="skip-revive-btn">NO THANKS</button>
+                <button id="homeBtn" class="skip-revive-btn">HOME SCREEN</button>
+            </div>
+        </div>
+    </div>
+            <p class="controls-hint">WASD / Arrows + Space &bull; Mouse / Touch</p>
+            <div id="doubleSpiresScreen" class="revive-screen hidden">
+            <h2 class="boost-title">RUN COMPLETE!</h2>
+            <p class="revive-subtitle">You earned <span id="earnedSpiresText">0</span> SP this run!</p>
+            <div class="revive-buttons">
+                <button id="doubleSpiresBtn" class="revive-btn">GET 0 SP (₹120)</button>
+                <button id="claimSpiresBtn" class="skip-revive-btn">NO THANKS</button>
+                <button id="homeBtn" class="skip-revive-btn">HOME SCREEN</button>
+            </div>
+        </div>
+    </div>
+        <div id="shopScreen" class="shop-screen hidden">
+            <div class="shop-header">
+                <h2>SPIRES SHOP</h2>
+                <div class="robux-badge">SP <span id="shopSpiresDisplay">0</span></div>
+                <div id="doubleSpiresScreen" class="revive-screen hidden">
+            <h2 class="boost-title">RUN COMPLETE!</h2>
+            <p class="revive-subtitle">You earned <span id="earnedSpiresText">0</span> SP this run!</p>
+            <div class="revive-buttons">
+                <button id="doubleSpiresBtn" class="revive-btn">GET 0 SP (₹120)</button>
+                <button id="claimSpiresBtn" class="skip-revive-btn">NO THANKS</button>
+                <button id="homeBtn" class="skip-revive-btn">HOME SCREEN</button>
+            </div>
+        </div>
+    </div>
+            <div class="shop-section">
+                <h3>SPACESHIPS</h3>
+                <div id="shipList" class="shop-list"></div>
+                <div id="doubleSpiresScreen" class="revive-screen hidden">
+            <h2 class="boost-title">RUN COMPLETE!</h2>
+            <p class="revive-subtitle">You earned <span id="earnedSpiresText">0</span> SP this run!</p>
+            <div class="revive-buttons">
+                <button id="doubleSpiresBtn" class="revive-btn">GET 0 SP (₹120)</button>
+                <button id="claimSpiresBtn" class="skip-revive-btn">NO THANKS</button>
+                <button id="homeBtn" class="skip-revive-btn">HOME SCREEN</button>
+            </div>
+        </div>
+    </div>
+            <div class="shop-section">
+                <h3>EQUIPPABLE GUNS</h3>
+                <div id="gunList" class="shop-list"></div>
+                <div id="doubleSpiresScreen" class="revive-screen hidden">
+            <h2 class="boost-title">RUN COMPLETE!</h2>
+            <p class="revive-subtitle">You earned <span id="earnedSpiresText">0</span> SP this run!</p>
+            <div class="revive-buttons">
+                <button id="doubleSpiresBtn" class="revive-btn">GET 0 SP (₹120)</button>
+                <button id="claimSpiresBtn" class="skip-revive-btn">NO THANKS</button>
+                <button id="homeBtn" class="skip-revive-btn">HOME SCREEN</button>
+            </div>
+        </div>
+    </div>
+            <div class="shop-section">
+                <h3>ROBOT PETS</h3>
+                <div id="petList" class="shop-list"></div>
+            </div>
+            <div class="shop-section">
+                <h3>UPGRADES</h3>
+                <div id="upgradeList" class="shop-list"></div>
+                <div id="doubleSpiresScreen" class="revive-screen hidden">
+            <h2 class="boost-title">RUN COMPLETE!</h2>
+            <p class="revive-subtitle">You earned <span id="earnedSpiresText">0</span> SP this run!</p>
+            <div class="revive-buttons">
+                <button id="doubleSpiresBtn" class="revive-btn">GET 0 SP (₹120)</button>
+                <button id="claimSpiresBtn" class="skip-revive-btn">NO THANKS</button>
+                <button id="homeBtn" class="skip-revive-btn">HOME SCREEN</button>
+            </div>
+        </div>
+    </div>
+            <button id="closeShopBtn" class="close-shop-btn">BACK</button>
+            <div id="doubleSpiresScreen" class="revive-screen hidden">
+            <h2 class="boost-title">RUN COMPLETE!</h2>
+            <p class="revive-subtitle">You earned <span id="earnedSpiresText">0</span> SP this run!</p>
+            <div class="revive-buttons">
+                <button id="doubleSpiresBtn" class="revive-btn">GET 0 SP (₹120)</button>
+                <button id="claimSpiresBtn" class="skip-revive-btn">NO THANKS</button>
+                <button id="homeBtn" class="skip-revive-btn">HOME SCREEN</button>
+            </div>
+        </div>
+    </div>
+        <div id="storeScreen" class="shop-screen hidden">
+            <div class="shop-header">
+                <h2>PREMIUM STORE</h2>
+                <div class="robux-badge">SP <span id="storeSpiresDisplay">0</span></div>
+                <div id="doubleSpiresScreen" class="revive-screen hidden">
+            <h2 class="boost-title">RUN COMPLETE!</h2>
+            <p class="revive-subtitle">You earned <span id="earnedSpiresText">0</span> SP this run!</p>
+            <div class="revive-buttons">
+                <button id="doubleSpiresBtn" class="revive-btn">GET 0 SP (₹120)</button>
+                <button id="claimSpiresBtn" class="skip-revive-btn">NO THANKS</button>
+                <button id="homeBtn" class="skip-revive-btn">HOME SCREEN</button>
+            </div>
+        </div>
+    </div>
+            <div class="shop-section">
+                <h3>GAMEPASSES</h3>
+                <div id="gamepassList" class="shop-list"></div>
+                <div id="doubleSpiresScreen" class="revive-screen hidden">
+            <h2 class="boost-title">RUN COMPLETE!</h2>
+            <p class="revive-subtitle">You earned <span id="earnedSpiresText">0</span> SP this run!</p>
+            <div class="revive-buttons">
+                <button id="doubleSpiresBtn" class="revive-btn">GET 0 SP (₹120)</button>
+                <button id="claimSpiresBtn" class="skip-revive-btn">NO THANKS</button>
+                <button id="homeBtn" class="skip-revive-btn">HOME SCREEN</button>
+            </div>
+        </div>
+    </div>
+            <div class="shop-section">
+                <h3>PAID RARITY SHIPS</h3>
+                <div id="premiumShipList" class="shop-list"></div>
+            </div>
+            <div class="shop-section">
+                <h3>PAID GUNS &amp; ROBO PETS</h3>
+                <div id="premiumGearList" class="shop-list"></div>
+                <div id="doubleSpiresScreen" class="revive-screen hidden">
+            <h2 class="boost-title">RUN COMPLETE!</h2>
+            <p class="revive-subtitle">You earned <span id="earnedSpiresText">0</span> SP this run!</p>
+            <div class="revive-buttons">
+                <button id="doubleSpiresBtn" class="revive-btn">GET 0 SP (₹120)</button>
+                <button id="claimSpiresBtn" class="skip-revive-btn">NO THANKS</button>
+                <button id="homeBtn" class="skip-revive-btn">HOME SCREEN</button>
+            </div>
+        </div>
+    </div>
+            <div class="shop-section">
+                <h3>SPIRES &amp; BUNDLES</h3>
+                <div id="bundleList" class="shop-list"></div>
+                <div id="doubleSpiresScreen" class="revive-screen hidden">
+            <h2 class="boost-title">RUN COMPLETE!</h2>
+            <p class="revive-subtitle">You earned <span id="earnedSpiresText">0</span> SP this run!</p>
+            <div class="revive-buttons">
+                <button id="doubleSpiresBtn" class="revive-btn">GET 0 SP (₹120)</button>
+                <button id="claimSpiresBtn" class="skip-revive-btn">NO THANKS</button>
+                <button id="homeBtn" class="skip-revive-btn">HOME SCREEN</button>
+            </div>
+        </div>
+    </div>
+            <button id="closeStoreBtn" class="close-shop-btn">BACK</button>
+            <div id="doubleSpiresScreen" class="revive-screen hidden">
+            <h2 class="boost-title">RUN COMPLETE!</h2>
+            <p class="revive-subtitle">You earned <span id="earnedSpiresText">0</span> SP this run!</p>
+            <div class="revive-buttons">
+                <button id="doubleSpiresBtn" class="revive-btn">GET 0 SP (₹120)</button>
+                <button id="claimSpiresBtn" class="skip-revive-btn">NO THANKS</button>
+                <button id="homeBtn" class="skip-revive-btn">HOME SCREEN</button>
+            </div>
+        </div>
+    </div>
+        <div id="reviveScreen" class="revive-screen hidden">
+            <h2 class="revive-title">YOU DIED!</h2>
+            <p class="revive-subtitle">Revive with 3 lives and keep your score?</p>
+            <div class="robux-badge">SP <span id="reviveSpiresDisplay">0</span></div>
+            <div class="revive-buttons">
+                <button id="reviveBtn" class="revive-btn">REVIVE (₹15)</button>
+                <button id="reviveDoubleSpiresBtn" class="boost-buy-btn">2x SPIRES (₹120)</button>
+                <button id="skipReviveBtn" class="skip-revive-btn">NO THANKS</button>
+                <button id="reviveHomeBtn" class="skip-revive-btn">HOME SCREEN</button>
+                <div id="doubleSpiresScreen" class="revive-screen hidden">
+            <h2 class="boost-title">RUN COMPLETE!</h2>
+            <p class="revive-subtitle">You earned <span id="earnedSpiresText">0</span> SP this run!</p>
+            <div class="revive-buttons">
+                <button id="doubleSpiresBtn" class="revive-btn">GET 0 SP (₹120)</button>
+                <button id="claimSpiresBtn" class="skip-revive-btn">NO THANKS</button>
+                <button id="homeBtn" class="skip-revive-btn">HOME SCREEN</button>
+            </div>
+        </div>
+    </div>
+            <div id="doubleSpiresScreen" class="revive-screen hidden">
+            <h2 class="boost-title">RUN COMPLETE!</h2>
+            <p class="revive-subtitle">You earned <span id="earnedSpiresText">0</span> SP this run!</p>
+            <div class="revive-buttons">
+                <button id="doubleSpiresBtn" class="revive-btn">GET 0 SP (₹120)</button>
+                <button id="claimSpiresBtn" class="skip-revive-btn">NO THANKS</button>
+                <button id="homeBtn" class="skip-revive-btn">HOME SCREEN</button>
+            </div>
+        </div>
+    </div>
+        <div id="boostScreen" class="revive-screen hidden">
+            <h2 class="boost-title">SCORE BOOST!</h2>
+            <p class="revive-subtitle">Multiply your score for this run!</p>
+            <div class="revive-buttons">
+                <button class="boost-buy-btn" data-mult="3" data-price="₹249">3x SCORE (₹249)</button>
+                <button class="boost-buy-btn" data-mult="4" data-price="₹419">4x SCORE (₹419)</button>
+                <button class="boost-buy-btn" data-mult="10" data-price="₹829">10x SCORE (₹829)</button>
+                <button id="skipBoostBtn" class="skip-revive-btn">NO THANKS</button>
+                <div id="doubleSpiresScreen" class="revive-screen hidden">
+            <h2 class="boost-title">RUN COMPLETE!</h2>
+            <p class="revive-subtitle">You earned <span id="earnedSpiresText">0</span> SP this run!</p>
+            <div class="revive-buttons">
+                <button id="doubleSpiresBtn" class="revive-btn">GET 0 SP (₹120)</button>
+                <button id="claimSpiresBtn" class="skip-revive-btn">NO THANKS</button>
+                <button id="homeBtn" class="skip-revive-btn">HOME SCREEN</button>
+            </div>
+        </div>
+    </div>
+            <div id="doubleSpiresScreen" class="revive-screen hidden">
+            <h2 class="boost-title">RUN COMPLETE!</h2>
+            <p class="revive-subtitle">You earned <span id="earnedSpiresText">0</span> SP this run!</p>
+            <div class="revive-buttons">
+                <button id="doubleSpiresBtn" class="revive-btn">GET 0 SP (₹120)</button>
+                <button id="claimSpiresBtn" class="skip-revive-btn">NO THANKS</button>
+                <button id="homeBtn" class="skip-revive-btn">HOME SCREEN</button>
+            </div>
+        </div>
+    </div>
+        <div id="doubleSpiresScreen" class="revive-screen hidden">
+            <h2 class="boost-title">RUN COMPLETE!</h2>
+            <p class="revive-subtitle">You earned <span id="earnedSpiresText">0</span> SP this run!</p>
+            <div class="revive-buttons">
+                <button id="doubleSpiresBtn" class="revive-btn">GET 0 SP (₹120)</button>
+                <button id="claimSpiresBtn" class="skip-revive-btn">NO THANKS</button>
+                <button id="homeBtn" class="skip-revive-btn">HOME SCREEN</button>
+            </div>
+        </div>
+    </div>
+    <div class="mobile-controls">
+        <div class="dpad">
+            <button id="btnUp" class="ctrl-btn up" aria-label="Move Up">▲</button>
+            <button id="btnLeft" class="ctrl-btn left" aria-label="Move Left">◀</button>
+            <button id="btnDown" class="ctrl-btn down" aria-label="Move Down">▼</button>
+            <button id="btnRight" class="ctrl-btn right" aria-label="Move Right">▶</button>
+            <div id="doubleSpiresScreen" class="revive-screen hidden">
+            <h2 class="boost-title">RUN COMPLETE!</h2>
+            <p class="revive-subtitle">You earned <span id="earnedSpiresText">0</span> SP this run!</p>
+            <div class="revive-buttons">
+                <button id="doubleSpiresBtn" class="revive-btn">GET 0 SP (₹120)</button>
+                <button id="claimSpiresBtn" class="skip-revive-btn">NO THANKS</button>
+                <button id="homeBtn" class="skip-revive-btn">HOME SCREEN</button>
+            </div>
+        </div>
+    </div>
+        <button id="btnFire" class="ctrl-btn fire" aria-label="Fire">FIRE</button>
+        <div id="doubleSpiresScreen" class="revive-screen hidden">
+            <h2 class="boost-title">RUN COMPLETE!</h2>
+            <p class="revive-subtitle">You earned <span id="earnedSpiresText">0</span> SP this run!</p>
+            <div class="revive-buttons">
+                <button id="doubleSpiresBtn" class="revive-btn">GET 0 SP (₹120)</button>
+                <button id="claimSpiresBtn" class="skip-revive-btn">NO THANKS</button>
+                <button id="homeBtn" class="skip-revive-btn">HOME SCREEN</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
